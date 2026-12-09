@@ -3,10 +3,10 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class practise0DcMotor {
-    public DcMotor motor;
+    public DcMotorController motor;
 
     public void init(HardwareMap hwdmap){
-        motor = get.hwdmap(DcMotor.class, "motor");
+        motor = get.hwdmap(DcMotorController.class, "motor");
 
     }
 

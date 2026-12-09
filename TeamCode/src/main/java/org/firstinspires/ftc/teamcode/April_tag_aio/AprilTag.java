@@ -19,6 +19,11 @@ public class AprilTag {
     private AprilTagProcessor april_tag_config;
     private VisionPortal vision_portal_config;
 
+    double fx=1.43438956e+03, fy=1.46130073e+03, cx=6.33610518e+02, cy=3.25606923e+02;
+
+
+
+
     private ArrayList<AprilTagDetection> arr_detection = new ArrayList<AprilTagDetection>();
 
     public AprilTag(HardwareMap hardwareMap){
@@ -26,7 +31,7 @@ public class AprilTag {
 
         april_tag_config = new AprilTagProcessor.Builder()
                 .setTagFamily(AprilTagProcessor.TagFamily.TAG_36h11)
-                .setLensIntrinsics(new double[]{fx, fy, cx, cy})
+                .setLensIntrinsics(fx, fy, cx, cy)
                 .setDrawTagID(true)
                 .setDrawTagOutline(true)
                 .setDrawAxes(true)
@@ -50,6 +55,7 @@ public class AprilTag {
     public List<AprilTagDetection> getAprilTagetection(){
         return arr_detection;
     }
+
 
     public int April_tag_det(int id){
         for (AprilTagDetection detection : arr_detection){

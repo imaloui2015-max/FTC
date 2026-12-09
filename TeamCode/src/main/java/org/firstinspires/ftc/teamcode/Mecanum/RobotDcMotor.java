@@ -1,11 +1,9 @@
 package org.firstinspires.ftc.teamcode.Mecanum;
 
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import com.qualcomm.robotcore.hardware.*;
-
-import org.firstinspires.ftc.teamcode.DcMotor;
 
 public class RobotDcMotor {
     // Create variable that were going to use later on;
@@ -20,7 +18,7 @@ public class RobotDcMotor {
 
     // Create a contstructor class
 
-    public void RobotDcMotor(HardwareMap hardwareMap){
+    public RobotDcMotor(HardwareMap hardwareMap){
         frontLeft = hardwareMap.get(DcMotor.class, "frontLeft");
         frontRight = hardwareMap.get(DcMotor.class, "frontRight");
         backLeft = hardwareMap.get(DcMotor.class, "backLeft");

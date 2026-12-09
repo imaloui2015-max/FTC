@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 @TeleOp
 public class practice0 extends OpMode {
 
-    DcMotor motor;
+    DcMotorController motor;
 
     public void init(){
         motor.

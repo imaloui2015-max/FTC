@@ -3,17 +3,16 @@ package org.firstinspires.ftc.teamcode.OpMode_pr;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.DcMotor;
+import org.firstinspires.ftc.teamcode.DcMotorController;
 
 public class MotorDc {
 
 
     // Creating instance variable
-    public DcMotor frontleft;
-    public DcMotor frontright;
-    public DcMotor backright;
-    public DcMotor backleft;
+    public DcMotorController frontleft;
+    public DcMotorController frontright;
+    public DcMotorController backright;
+    public DcMotorController backleft;
 
     public Servo intake;
 
@@ -21,10 +20,10 @@ public class MotorDc {
 
 
     public void MotorDc(HardwareMap hardwareMap){
-        frontleft = hardwareMap.get(DcMotor.class, "frontleft");
-        frontright = hardwareMap.get(DcMotor.class, "frontright");
-        backleft = hardwareMap.get(DcMotor.class, "backleft");
-        backright = hardwareMap.get(DcMotor.class, "backright");
+        frontleft = hardwareMap.get(DcMotorController.class, "frontleft");
+        frontright = hardwareMap.get(DcMotorController.class, "frontright");
+        backleft = hardwareMap.get(DcMotorController.class, "backleft");
+        backright = hardwareMap.get(DcMotorController.class, "backright");
 
         intake = hardwareMap.get(Servo.class, "intake");
         gate = true;

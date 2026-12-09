@@ -7,7 +7,7 @@ import org.firstinspires.ftc.teamcode.Mecanism.Tools;
 
 
 @TeleOp
-public class DcMotor extends OpMode {
+public class DcMotorController extends OpMode {
 
     // Create instance variable to give it to some object later on to use it
     Tools tool = new Tools();
