@@ -46,5 +46,9 @@ public class AprilTagVirsion {
 
     }
 
+    public void stop(){
+        vision_portal.close();
+    }
+
 
 }

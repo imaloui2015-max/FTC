@@ -26,10 +26,10 @@ public class ControleRobotMotor {
     }
 
     public void moveMotor(double x, double y, double rx){
-        FL = x + y + rx;
-        FR = x - y + rx;
-        BL = x + y - rx;
-        BR = x - y - rx;
+        FL = y + x + rx;
+        FR = x - x - rx;
+        BL = y - x + rx;
+        BR = y + x - rx;
 
         double dinominator = Math.max(Math.abs(x) + Math.abs(y) + Math.abs(rx), 1);
 

@@ -33,10 +33,8 @@ public class MainTele extends OpMode {
 
         robot = new ControleRobotMotor(hardwareMap);
         controleImu = new ControleImu(hardwareMap);
-
         april_tag = new AprilTagVirsion(hardwareMap);
 
-        // Target ID = 5, desired distance = 30 cm
         alignment = new AprilTagAlignement(5, 30.0, april_tag);
     }
 
@@ -49,20 +47,18 @@ public class MainTele extends OpMode {
         previousA = gamepad1.a;
         previousB = gamepad1.b;
 
-        // Start automatic alignment
-        if (aPressed && mode == RobotMode.MANUAL) {
-            if (alignment.has_detected_id()) {
-                mode = RobotMode.AUTO_ALIGN;
-            }
+        // A: Start automatic alignment
+        if (aPressed) {
+            mode = RobotMode.AUTO_ALIGN;
         }
 
-        // Cancel alignment and return to manual
+        // B: Cancel automatic alignment
         if (bPressed) {
             mode = RobotMode.MANUAL;
             robot.stopMotor();
         }
 
-        // MANUAL MODE
+        // MANUAL CONTROL
         if (mode == RobotMode.MANUAL) {
 
             double x = gamepad1.left_stick_x;
@@ -73,29 +69,32 @@ public class MainTele extends OpMode {
                     controleImu.getYaw(AngleUnit.RADIANS);
 
             double rotX =
-                    x * Math.cos(-heading) - y * Math.sin(-heading);
+                    x * Math.cos(-heading)
+                            - y * Math.sin(-heading);
 
             double rotY =
-                    x * Math.sin(-heading) + y * Math.cos(-heading);
+                    x * Math.sin(-heading)
+                            + y * Math.cos(-heading);
 
             robot.moveMotor(rotX, rotY, rx);
 
             telemetry.addData("Heading", heading);
-            telemetry.addData("Heading Degrees",
-                    controleImu.getYaw(AngleUnit.DEGREES));
+
         }
 
-        // AUTOMATIC ALIGNMENT MODE
+        // AUTOMATIC APRILTAG ALIGNMENT
         else if (mode == RobotMode.AUTO_ALIGN) {
 
             if (!alignment.has_detected_id()) {
 
                 robot.stopMotor();
-                mode = RobotMode.MANUAL;
+
+                telemetry.addLine("Searching for Tag 5");
 
             } else if (alignment.isAligned()) {
 
                 robot.stopMotor();
+
                 mode = RobotMode.ALIGNED;
 
             } else {
@@ -118,34 +117,42 @@ public class MainTele extends OpMode {
             robot.stopMotor();
         }
 
-        // Display AprilTag information
-        StringBuilder ids_found = new StringBuilder();
+        // APRILTAG DETECTION TELEMETRY
+        StringBuilder idsFound = new StringBuilder();
 
         for (AprilTagDetection detection : april_tag.getDetections()) {
 
-            if (detection instanceof AprilTagSingleDetection){
-                AprilTagSingleDetection single = (AprilTagSingleDetection) detection;
-                ids_found.append(single.id).append(" ");
+            if (detection instanceof AprilTagSingleDetection) {
 
-                if (detection.ftcPose != null) {
+                AprilTagSingleDetection single =
+                        (AprilTagSingleDetection) detection;
 
-                    telemetry.addData("Tag " + single.id + " Distance",
-                            detection.ftcPose.range);
+                idsFound.append(single.id).append(" ");
 
-                    telemetry.addData("Tag " + single.id + " Horizontal Position",
-                            detection.ftcPose.x);
+                if (single.ftcPose != null) {
 
-                    telemetry.addData("Tag " + single.id + " Bearing",
-                            detection.ftcPose.bearing);
+                    telemetry.addData(
+                            "Tag " + single.id + " Distance",
+                            single.ftcPose.range);
+
+                    telemetry.addData(
+                            "Tag " + single.id + " X",
+                            single.ftcPose.x);
+
+                    telemetry.addData(
+                            "Tag " + single.id + " Bearing",
+                            single.ftcPose.bearing);
                 }
             }
         }
 
-
-
-        telemetry.addData("IDs Found", ids_found.toString());
         telemetry.addData("Robot Mode", mode);
-        telemetry.addData("Target Detected", alignment.has_detected_id());
+        telemetry.addData("A Button", gamepad1.a);
+        telemetry.addData("B Button", gamepad1.b);
+        telemetry.addData("IDs Found", idsFound.toString());
+        telemetry.addData(
+                "Target ID 5 Detected",
+                alignment.has_detected_id());
 
         telemetry.update();
     }
@@ -154,9 +161,11 @@ public class MainTele extends OpMode {
     public void stop() {
 
         robot.stopMotor();
-
+        april_tag.stop();
     }
 }
+
+
 
 
 
